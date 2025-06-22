@@ -4,7 +4,10 @@ import sys
 from dotenv import load_dotenv 
 from google import genai
 from google.genai import types
+from functions.get_files_info import get_files_info
 
+
+verbose = False
 
 # Get string prompt argument to feed to Gemini
 if len(sys.argv) < 2: 
@@ -13,6 +16,10 @@ if len(sys.argv) < 2:
 elif len(sys.argv[1]) == 0: 
     print("Prompt string cannot be empty")
     exit(1)
+
+if len(sys.argv) == 3:
+    if sys.argv[2] == "--verbose": 
+        verbose=True
 
 user_prompt = sys.argv[1]
 
@@ -41,5 +48,9 @@ prompt_token_count = prompt_match.group(1) if prompt_match else None
 response_token_count = response_match.group(1) if response_match else None
 
 print(response.text)
-print(f"Prompt tokens: {prompt_token_count}")
-print(f"Response tokens: {response_token_count}")
+
+if verbose: 
+    print(f"User prompt: {user_prompt}")
+    print(f"Prompt tokens: {prompt_token_count}")
+    print(f"Response tokens: {response_token_count}")
+
