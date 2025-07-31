@@ -21,7 +21,6 @@ from functions.run_python import run_python_file
 #run_python_file("calculator", "/tmp/tests.py")
 #run_python_file("calculator", "tests.py")
 #run_python_file("calculator", "fluh.py")
-#run_python_file("calculator", "tests.pew")
 #run_python_file("calculator", "exit_nonzero_test.py")
 #run_python_file("calculator", "timeout_test.py")
 run_python_file("calculator", "main.py")
