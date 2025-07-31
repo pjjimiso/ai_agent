@@ -4,8 +4,8 @@ import sys
 from dotenv import load_dotenv 
 from google import genai
 from google.genai import types
-from functions.get_files_info import get_files_info
-
+from prompts import system_prompt
+from models import gemini
 
 verbose = False
 
@@ -33,8 +33,14 @@ api_key = os.environ.get("GEMINI_API_KEY")
 
 client = genai.Client(api_key=api_key)
 
+#response = client.models.generate_content(
+#        model='gemini-2.0-flash-001', contents=messages
+#)
+
 response = client.models.generate_content(
-        model='gemini-2.0-flash-001', contents=messages
+    model=gemini,
+    contents=messages,
+    config=types.GenerateContentConfig(system_instruction=system_prompt),
 )
 
 # Convert gemini api object metadata to string
