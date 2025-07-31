@@ -19,6 +19,7 @@ def get_files_info(working_directory, directory=None):
 
     dir_contents = os.listdir(directory_path)
 
+    print(f"Result for {directory} directory:")
     for file in dir_contents:
         file_path = os.path.join(directory_path, file)
         print(f'- {file}: file_size={os.path.getsize(file_path)}, is_dir={os.path.isdir(file_path)}')
