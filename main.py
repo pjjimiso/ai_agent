@@ -6,6 +6,7 @@ from google import genai
 from google.genai import types
 from prompts import system_prompt
 from models import gemini
+from functions.get_files_info import schema_get_files_info
 
 verbose = False
 
@@ -23,7 +24,7 @@ if len(sys.argv) == 3:
 
 user_prompt = sys.argv[1]
 
-# Assign a role and list of parts in order to provide context for ongoing conversations
+# Assign a role and list of parts to provide context for ongoing conversations
 messages = [
         types.Content(role="user", parts=[types.Part(text=user_prompt)]),
 ]
@@ -33,17 +34,20 @@ api_key = os.environ.get("GEMINI_API_KEY")
 
 client = genai.Client(api_key=api_key)
 
-#response = client.models.generate_content(
-#        model='gemini-2.0-flash-001', contents=messages
-#)
+# List available functions
+available_functions = types.Tool(
+    function_declarations=[
+        schema_get_files_info,
+    ]
+)
 
 response = client.models.generate_content(
     model=gemini,
     contents=messages,
-    config=types.GenerateContentConfig(system_instruction=system_prompt),
+    config=types.GenerateContentConfig(tools=[available_functions], system_instruction=system_prompt),
 )
 
-# Convert gemini api object metadata to string
+# Get gemini API metadata as a string
 response.usage_metadata = str(response.usage_metadata) 
 
 # Extract candidates_token_count and prompt_token_count from response metadata
@@ -53,7 +57,15 @@ response_match = re.search(r'candidates_token_count=(\d+)', response.usage_metad
 prompt_token_count = prompt_match.group(1) if prompt_match else None
 response_token_count = response_match.group(1) if response_match else None
 
-print(response.text)
+# If there were function calls used to generate the response, then print them
+if response.function_calls: 
+    print(f"Calling function: ")
+    for function_call in response.function_calls: 
+        print(f'\t{function_call.name}({function_call.args})')
+    #print(f"Code execution result: {response.code_execution_result}")
+else:
+    # Otherwise just print the text portion of our response
+    print(response.text)
 
 if verbose: 
     print(f"User prompt: {user_prompt}")
