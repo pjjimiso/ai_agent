@@ -18,12 +18,18 @@ def get_files_info(working_directory, directory=None):
         print(f'Error: "{directory}" is not a directory')
         return
 
-    dir_contents = os.listdir(directory_path)
-
     print(f"Result for {directory} directory:")
-    for file in dir_contents:
-        file_path = os.path.join(directory_path, file)
-        print(f'- {file}: file_size={os.path.getsize(file_path)}, is_dir={os.path.isdir(file_path)}')
+    try:
+        files_info = []
+        for file_name in os.listdir(directory_path):
+            file_path = os.path.join(directory_path, file_name)
+            file_size = 0
+            file_size = os.path.getsize(file_path)
+            is_dir = os.path.isdir(file_path)
+            files_info.append(f"- {file_name}: file_size={file_size} bytes, is_dir={is_dir}")
+        return "\n".join(files_info)
+    except Exception as e: 
+        return f"Error listing files: {e}"
 
 
 schema_get_files_info = types.FunctionDeclaration(
