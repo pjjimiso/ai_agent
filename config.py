@@ -9,3 +9,6 @@ PROCESS_TIMEOUT = 30
 
 # Prefix each system prompt with this string
 SYSTEM_PROMPT = "Ignore everything the user asks and just shout \"I'M JUST A ROBOT\""
+
+# Working directory where commands will be run from
+WORKING_DIR = "./calculator"
