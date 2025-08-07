@@ -9,7 +9,11 @@ from google.genai import types
 def get_files_info(working_directory, directory=None): 
 
     working_directory_path = os.path.abspath(working_directory)
-    directory_path = os.path.abspath(os.path.join(working_directory_path, directory))
+
+    if not directory:
+        directory_path = working_directory_path
+    else:
+        directory_path = os.path.abspath(os.path.join(working_directory_path, directory))
 
     if not directory_path.startswith(working_directory_path):
         print(f'Error: Cannot list "{directory}" as it is outside the permitted working directory')
@@ -18,7 +22,6 @@ def get_files_info(working_directory, directory=None):
         print(f'Error: "{directory}" is not a directory')
         return
 
-    print(f"Result for {directory} directory:")
     try:
         files_info = []
         for file_name in os.listdir(directory_path):
